@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composant Card</title>
+
+    <style>
+        .pricing {
+            width: 300px;
+            margin: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 18px;
+            color: green;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: darkblue;
+        }
+
+        #cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cards"></div>
+
+    <script>
+        function Card(title, price, features) {
+            return `
+                <div class="pricing">
+                    <h2 class="title">${title}</h2>
+                    <p class="price">${price}</p>
+
+                    <ul class="features">
+                        ${features.map(feature => `<li>${feature}</li>`).join("")}
+                    </ul>
+
+                    <button class="btn">Commencer l'essai</button>
+                </div>
+            `;
+        }
+
+        const container = document.getElementById("cards");
+
+        container.innerHTML =
+            Card(
+                "Plan Basic",
+                "9,99 $ / mois",
+                ["1 Go de stockage", "Support de base", "Fonctionnalités essentielles"]
+            ) +
+            Card(
+                "Plan Premium",
+                "19,99 $ / mois",
+                ["10 Go de stockage", "Support prioritaire", "Toutes les fonctionnalités"]
+            );
+    </script>
+
+</body>
+</html>
